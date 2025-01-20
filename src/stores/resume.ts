@@ -43,6 +43,7 @@ const defaultResumeState: ResumeData = {
     languages: [],
     competencies: [],
     interests: [],
+    onlineProfiles: [],
 };
 
 export const useResumeStore = defineStore('resume', {
@@ -84,6 +85,7 @@ export const useResumeStore = defineStore('resume', {
         languages: ref<Language[]>(parsedResumeData?.languages ?? []),
         competencies: ref<string[]>(parsedResumeData?.competencies ?? []),
         interests: ref<string[]>(parsedResumeData?.interests ?? []),
+        onlineProfiles: ref<OnlineProfile[]>(parsedResumeData?.onlineProfiles ?? []),
     }),
     getters: {
         formattedName: (state) => {
@@ -223,6 +225,9 @@ export const useResumeStore = defineStore('resume', {
         },
         setInterests(newInterests: string[]): void {
             this.interests = newInterests;
+        },
+        setOnlineProfiles(newProfiles: OnlineProfile[]): void {
+            this.onlineProfiles = newProfiles;
         },
     },
 });

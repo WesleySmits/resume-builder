@@ -143,6 +143,16 @@ export function getDummyResume(): ResumeData {
             'Art',
             'Nature',
         ],
+        onlineProfiles: [
+            {
+                name: 'GitHub',
+                url: 'https://github.com',
+            },
+            {
+                name: 'LinkedIn',
+                url: 'https://linkedin.com',
+            },
+        ],
     };
 }
 

@@ -28,6 +28,7 @@ const mockStore = {
     setLanguages: vi.fn(),
     setCompetencies: vi.fn(),
     setInterests: vi.fn(),
+    setOnlineProfiles: vi.fn(),
 };
 
 export const useResumeStore = () => mockStore;
