@@ -164,6 +164,12 @@ interface Language {
     name: string;
     experience: LanguageExperienceLevel;
 }
+
+interface OnlineProfile {
+    name: string;
+    url: string;
+}
+
 interface ResumeData {
     general: General;
     skills: Skills;
@@ -175,4 +181,5 @@ interface ResumeData {
     languages: Language[];
     competencies: string[];
     interests: string[];
+    onlineProfiles: OnlineProfile[];
 }

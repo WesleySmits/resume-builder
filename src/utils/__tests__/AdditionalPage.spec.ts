@@ -164,11 +164,12 @@ describe('AdditionalPage', () => {
         expect(page.drawText).not.toHaveBeenCalledWith('Interests', expect.any(Object));
     });
 
-    it('should not draw anything if there is not data for the page at all', async () => {
+    it('should draw each complete online profile with its URL', async () => {
         const resumeStore = useResumeStore();
-        resumeStore.competencies = [];
-        resumeStore.languages = [];
-        resumeStore.interests = [];
+        resumeStore.onlineProfiles = [
+            { name: 'GitHub', url: 'https://github.com' },
+            { name: 'Incomplete', url: '' },
+        ];
 
         const additionalPage = AdditionalPage.getInstance();
         const pdfDoc = await getPdfDocumentWithMocks();
@@ -177,6 +178,26 @@ describe('AdditionalPage', () => {
 
         const page = pdfDoc.addPage();
 
+        expect(page.drawText).toHaveBeenCalledWith('Online Profiles', expect.any(Object));
+        expect(page.drawText).toHaveBeenCalledWith('• GitHub - https://github.com', expect.any(Object));
+        expect(page.drawText).not.toHaveBeenCalledWith(expect.stringContaining('Incomplete'), expect.any(Object));
+    });
+
+    it('should not draw anything if there is not data for the page at all', async () => {
+        const resumeStore = useResumeStore();
+        resumeStore.competencies = [];
+        resumeStore.languages = [];
+        resumeStore.interests = [];
+        resumeStore.onlineProfiles = [];
+
+        const additionalPage = AdditionalPage.getInstance();
+        const pdfDoc = await getPdfDocumentWithMocks();
+
+        await additionalPage.initialize(pdfDoc);
+
+        const page = pdfDoc.addPage();
+
+        expect(page.drawText).not.toHaveBeenCalledWith('Online Profiles', expect.any(Object));
         expect(page.drawText).not.toHaveBeenCalledWith('Languages', expect.any(Object));
         expect(page.drawText).not.toHaveBeenCalledWith('Competencies', expect.any(Object));
         expect(page.drawText).not.toHaveBeenCalledWith('Interests', expect.any(Object));

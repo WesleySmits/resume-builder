@@ -192,5 +192,14 @@
     "competencyHelperText": "Enter your competencies here.",
     "interests": "Interests",
     "interestsPlaceholder": "Programming, Smart Home, Accessibility, Reading, Star Wars, etc.",
-    "interestsHelperText": "Enter your interests here."
+    "interestsHelperText": "Enter your interests here.",
+    "onlineProfiles": "Online Profiles",
+    "onlineProfile": "Online Profile",
+    "newOnlineProfile": "New Online Profile",
+    "removeOnlineProfile": "Remove Online Profile",
+    "onlineProfileNamePlaceholder": "GitHub, LinkedIn, Instagram, etc.",
+    "onlineProfileNameHelperText": "Enter the name of the online profile.",
+    "onlineProfileUrl": "Profile URL",
+    "onlineProfileUrlPlaceholder": "https://linkedin.com/in/johnsmith",
+    "onlineProfileUrlHelperText": "Enter the URL of the online profile."
 }

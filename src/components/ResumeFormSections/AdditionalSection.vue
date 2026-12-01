@@ -3,6 +3,7 @@
         <LanguageFields />
         <CompetenciesFields />
         <InterestsFields />
+        <OnlineProfileFields />
     </div>
 </template>
 
@@ -10,4 +11,5 @@
 import LanguageFields from '../LanguageFields.vue';
 import CompetenciesFields from '../CompetenciesFields.vue';
 import InterestsFields from '../InterestsFields.vue';
+import OnlineProfileFields from '../OnlineProfileFields.vue';
 </script>
