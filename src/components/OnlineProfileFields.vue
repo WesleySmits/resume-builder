@@ -33,7 +33,7 @@
                             :type="'url'"
                             :required="true"
                             :id="`online-profile-url-${index}`"
-                            :label="getLocalizedString('languageExperience')"
+                            :label="getLocalizedString('onlineProfileUrl')"
                             :helperText="getLocalizedString('onlineProfileUrlHelperText')"
                             :placeholder="getLocalizedString('onlineProfileUrlPlaceholder')"
                             :modelValue="item.url"

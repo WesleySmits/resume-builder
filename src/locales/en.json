@@ -199,6 +199,7 @@
     "removeOnlineProfile": "Remove Online Profile",
     "onlineProfileNamePlaceholder": "GitHub, LinkedIn, Instagram, etc.",
     "onlineProfileNameHelperText": "Enter the name of the online profile.",
-    "onlineProfileUrlPlaceholder": "https://linked.com/in/johnsmith",
+    "onlineProfileUrl": "Profile URL",
+    "onlineProfileUrlPlaceholder": "https://linkedin.com/in/johnsmith",
     "onlineProfileUrlHelperText": "Enter the URL of the online profile."
 }

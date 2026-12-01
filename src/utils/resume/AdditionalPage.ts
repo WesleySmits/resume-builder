@@ -69,7 +69,7 @@ export default class AdditionalPage extends Page {
     }
 
     #renderOnlineProfiles(): void {
-        const profiles = this.resumeStore.onlineProfiles.filter((l) => l.name && l.url);
+        const profiles = this.resumeStore.onlineProfiles.filter((profile) => profile.name && profile.url);
         if (!profiles.length) {
             return;
         }
@@ -77,10 +77,7 @@ export default class AdditionalPage extends Page {
         this.currentY += this.drawUnderlinedTitle(getLocalizedString('onlineProfiles'));
 
         this.currentY += this.drawBulletedList({
-            items: profiles.map((l) => {
-                const languageTitle = `${l.name} - ${l.url}`;
-                return languageTitle;
-            }),
+            items: profiles.map((profile) => `${profile.name} - ${profile.url}`),
             size: this.textSize,
             font: this.textFont,
         });
