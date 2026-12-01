@@ -44,6 +44,8 @@ export default class AdditionalPage extends Page {
 
         this.#renderInterests();
         this.currentY += SPACING;
+
+        this.#renderOnlineProfiles();
     }
 
     #renderLanguages(): void {
@@ -59,6 +61,24 @@ export default class AdditionalPage extends Page {
                 const key = toCamelCase(`experience-${l.experience}`.toLowerCase());
                 const experience = getLocalizedString(key);
                 const languageTitle = `${l.name} - ${experience}`;
+                return languageTitle;
+            }),
+            size: this.textSize,
+            font: this.textFont,
+        });
+    }
+
+    #renderOnlineProfiles(): void {
+        const profiles = this.resumeStore.onlineProfiles.filter((l) => l.name && l.url);
+        if (!profiles.length) {
+            return;
+        }
+
+        this.currentY += this.drawUnderlinedTitle(getLocalizedString('onlineProfiles'));
+
+        this.currentY += this.drawBulletedList({
+            items: profiles.map((l) => {
+                const languageTitle = `${l.name} - ${l.url}`;
                 return languageTitle;
             }),
             size: this.textSize,
